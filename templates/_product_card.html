@@ -1,0 +1,43 @@
+<div class="product-card">
+    <img src="{{ item.image_url or url_for('static', filename='assets/images/logo.png') }}" alt="{{ item.product_title }}">
+    <h3 title="{{ item.product_title }}">{{ item.product_title }}</h3>
+
+    <div class="compare-panel">
+        {% if item.amazon_price is not none %}
+        <div class="platform-price">
+            <img src="{{ url_for('static', filename='assets/images/amazon_logo.png') }}" alt="Amazon">
+            <span style="flex-grow: 1;">Amazon: ₹{{ item.amazon_price | inr }}</span>
+            {% if item.amazon_url %}
+            <a href="{{ item.amazon_url }}" target="_blank" rel="noopener noreferrer" class="buy-button">Buy Now</a>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        {% if item.flipkart_price is not none %}
+        <div class="platform-price">
+            <img src="{{ url_for('static', filename='assets/images/flipkart_logo.png') }}" alt="Flipkart">
+            <span style="flex-grow: 1;">Flipkart: ₹{{ item.flipkart_price | inr }}</span>
+            {% if item.flipkart_url %}
+            <a href="{{ item.flipkart_url }}" target="_blank" rel="noopener noreferrer" class="buy-button">Buy Now</a>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        {% if item.myntra_price is not none %}
+        <div class="platform-price">
+            <img src="{{ url_for('static', filename='assets/images/Myntra_logo.png') }}" alt="Myntra">
+            <span style="flex-grow: 1;">Myntra: ₹{{ item.myntra_price | inr }}</span>
+            {% if item.myntra_url %}
+            <a href="{{ item.myntra_url }}" target="_blank" rel="noopener noreferrer" class="buy-button">Buy Now</a>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+
+    <div>
+        <p class="price">
+            Best Price: ₹{{ item.best_price | inr }} on {{ item.website }}
+        </p>
+        <button type="button" class="compare-button" onclick="toggleCompare(this)">Compare Prices</button>
+    </div>
+</div>

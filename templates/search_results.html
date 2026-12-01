@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PricePal - Search Results</title>
+  <link rel="icon" href="{{ url_for('static', filename='assets/images/logo.png') }}" type="image/x-icon">
+  <link href="{{ url_for('static', filename='vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/fontawesome.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/templatemo-sixteen.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/products.css') }}">
+</head>
+<body>
+  {% include 'header.html' %}
+  <div style="padding-top: 100px;"></div>
+
+  <div class="section-bar">
+    <h1>Search Results for "{{ query }}" ({{ products | length }})</h1>
+  </div>
+
+  {% if products %}
+  <div class="product-container">
+    {% for item in products %}
+      {% include '_product_card.html' %}
+    {% endfor %}
+  </div>
+  {% else %}
+  <p style="text-align: center; font-size: 1.2rem; margin: 50px 0; color: #555;">
+    No products found matching "{{ query }}". Try searching for iPhone, Shoes, Sunglasses, Sunscreen, or Smartwatch.
+  </p>
+  {% endif %}
+
+  <script src="{{ url_for('static', filename='vendor/jquery/jquery.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='assets/js/products.js') }}"></script>
+</body>
+</html>

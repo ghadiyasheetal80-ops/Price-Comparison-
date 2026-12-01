@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logged Out - PricePal</title>
+  <link rel="icon" href="{{ url_for('static', filename='assets/images/logo.png') }}" type="image/x-icon">
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/styles.css') }}">
+  <style>
+    body { background: #2b8fdb; }
+  </style>
+</head>
+<body>
+  <div class="wrapper" style="min-height: 360px;">
+    <div class="logo">
+      <img src="{{ url_for('static', filename='assets/images/logo.png') }}" alt="PricePal Logo">
+    </div>
+    <div class="name">You have been logged out</div>
+    <div class="text-center" style="margin-top: 25px;">
+      <a href="{{ url_for('login') }}" class="btn" style="display: inline-block; line-height: 42px; color: #fff; text-decoration: none; margin-bottom: 12px;">Login Again</a>
+      <br>
+      <a href="{{ url_for('home') }}">Go to Home</a>
+    </div>
+  </div>
+</body>
+</html>

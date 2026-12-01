@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PricePal - Top Deals</title>
+  <link rel="icon" href="{{ url_for('static', filename='assets/images/logo.png') }}" type="image/x-icon">
+  <link href="{{ url_for('static', filename='vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/fontawesome.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/templatemo-sixteen.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/products.css') }}">
+</head>
+<body>
+  {% include 'header.html' %}
+  <div style="padding-top: 100px;"></div>
+
+  <h1 class="page-section-title">Top Deals Across Categories</h1>
+  <div class="product-container">
+    {% for item in top_deals_products %}
+      {% include '_product_card.html' %}
+    {% endfor %}
+  </div>
+
+  <script src="{{ url_for('static', filename='vendor/jquery/jquery.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='assets/js/products.js') }}"></script>
+</body>
+</html>

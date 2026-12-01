@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PricePal - Our Products</title>
+  <link rel="icon" href="{{ url_for('static', filename='assets/images/logo.png') }}" type="image/x-icon">
+  <link href="{{ url_for('static', filename='vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/fontawesome.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/templatemo-sixteen.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/products.css') }}">
+</head>
+<body>
+  {% include 'header.html' %}
+  <div style="padding-top: 100px;"></div>
+
+  <h1 class="page-section-title">All Product Categories</h1>
+  <div class="category-nav">
+    <a class="category-pill active" href="{{ url_for('products') }}">All Overview</a>
+    <a class="category-pill" href="{{ url_for('electronics') }}">Electronics</a>
+    <a class="category-pill" href="{{ url_for('skincare') }}">Skincare</a>
+    <a class="category-pill" href="{{ url_for('accessories') }}">Accessories</a>
+    <a class="category-pill" href="{{ url_for('footwear') }}">Footwear</a>
+    <a class="category-pill" href="{{ url_for('top_deals') }}">Top Deals</a>
+  </div>
+
+  <div class="section-bar">
+    <h2>Electronics</h2>
+    <a href="{{ url_for('electronics') }}">View all Electronics &rarr;</a>
+  </div>
+  <div class="product-container">
+    {% for item in electronics %}
+      {% include '_product_card.html' %}
+    {% endfor %}
+  </div>
+
+  <div class="section-bar">
+    <h2>Skincare</h2>
+    <a href="{{ url_for('skincare') }}">View all Skincare &rarr;</a>
+  </div>
+  <div class="product-container">
+    {% for item in skincare %}
+      {% include '_product_card.html' %}
+    {% endfor %}
+  </div>
+
+  <div class="section-bar">
+    <h2>Accessories</h2>
+    <a href="{{ url_for('accessories') }}">View all Accessories &rarr;</a>
+  </div>
+  <div class="product-container">
+    {% for item in accessories %}
+      {% include '_product_card.html' %}
+    {% endfor %}
+  </div>
+
+  <div class="section-bar">
+    <h2>Footwear</h2>
+    <a href="{{ url_for('footwear') }}">View all Footwear &rarr;</a>
+  </div>
+  <div class="product-container">
+    {% for item in footwear %}
+      {% include '_product_card.html' %}
+    {% endfor %}
+  </div>
+
+  <script src="{{ url_for('static', filename='vendor/jquery/jquery.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='assets/js/products.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PricePal - About Us</title>
+  <link rel="icon" href="{{ url_for('static', filename='assets/images/logo.png') }}" type="image/x-icon">
+  <link href="{{ url_for('static', filename='vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/fontawesome.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/templatemo-sixteen.css') }}">
+</head>
+<body>
+  {% include 'header.html' %}
+
+  <div class="page-heading about-heading header-text">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="text-content">
+            <h4>about us</h4>
+            <h2>About PricePal</h2>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="best-features about-features">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="section-heading">
+            <h2>Who We Are &amp; What We Do</h2>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="right-image">
+            <img src="{{ url_for('static', filename='assets/images/feature-image.jpg') }}" alt="PricePal">
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="left-content">
+            <h4>Smart Price Comparison Across Major Stores</h4>
+            <p>PricePal brings together product listings from Amazon, Flipkart, and Myntra across Electronics, Skincare, Accessories, and Footwear so you can compare prices in seconds and buy at the lowest available price.</p>
+            <ul class="featured-list">
+              <li>Instant side-by-side price breakdown</li>
+              <li>Best-price &amp; winning-store highlighting</li>
+              <li>Category filters and fast keyword search</li>
+              <li>Direct links to official product pages</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="inner-content">
+            <p>Copyright &copy; 2026 PricePal Co., Ltd.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='vendor/jquery/jquery.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='assets/js/custom.js') }}"></script>
+</body>
+</html>
